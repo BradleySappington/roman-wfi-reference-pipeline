@@ -39,24 +39,12 @@ pip install -e .[docs,test]
 OR
 To install the package utilizing any database functionality (needed for automation or QC checks) please follow the [Additional instructions below](#installation-with-rtb-database-access)
 
-This will also install all of the dependencies.
+Once installed you must [configure the pipeline](#configuration)
 
 > NOTE: Installing this way uses the dependencies outlined in `pyproject.toml`.
 > These dependencies mirror `requirements.txt`.
 > If you would like to install with custom dependencies,
 > just update them in requirements.txt and `pip install -r requrements.txt`
-
-## Configuration
-
-Reminder to set `ROMAN_WFI_RFP_CONFIG_DIR` in each shell or in your environment before
-running the pipeline. Its `config.yml` is required; it is not supplied with the
-distribution.
-
-In your configuration directory, create `config.yml` to set the logging and data directories and, if needed, database
-settings.  You can use `example_config.yml` as a template for how to populate `config.yml`.
-
-You can also update various pipeline wide settings in `pipelines_config.yml`.
-
 
 ## Installation with RTB database access
 
@@ -81,6 +69,24 @@ The last step is creating some SQL configuration files.
 You will need to set some environmental variables and create some driver configuration files. Please follow the instructions in the "Configuring SQL drivers" section of the README.md file from the [RTB Database repository](https://grit.stsci.edu/roman/rtb-database#configuring-sql-drivers).
 
 If experiencing any issues connecting to the server, please check out the [rtbdb troubleshooting](https://grit.stsci.edu/roman/rtb-database#connecting-to-the-server-and-troubleshooting).
+
+Once installed you must [configure the pipeline](#Configuration)
+
+## Configuration
+
+Reminder to set `ROMAN_WFI_RFP_CONFIG_DIR` in each shell or in your environment before
+running the pipeline.
+
+Once installed you need to initalize the repository to utilize the configuration files.
+```buildoutcfg
+roman_wfi_rp_init
+```
+This will copy a few configuration files to your path stored in your `ROMAN_WFI_RFP_CONFIG_DIR` directory
+
+`config.yml` will be populated with example data that must be updated manually.
+Set the logging and data directories and, if needed, database
+settings.
+You can also update various existing pipeline wide settings in `pipelines_config.yml`.
 
 
 ## Contributing

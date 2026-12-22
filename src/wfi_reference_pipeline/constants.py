@@ -1,4 +1,5 @@
-CONFIG_PATH = "src/wfi_reference_pipeline/config/"
+CONFIG_PATH = "src/wfi_reference_pipeline/config/" # TODO - get rid of this
+CONFIG_ENV_VAR = "ROMAN_WFI_RFP_CONFIG_DIR"
 
 DARK_SHORT_IDENTIFIER = "00444"
 DARK_LONG_IDENTIFIER = "00445"
