@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 from jsonschema import exceptions, validate
 
+from wfi_reference_pipeline.constants import CONFIG_ENV_VAR, CONFIG_RESOURCE
 from wfi_reference_pipeline.utilities.schemas import (
     CONFIG_SCHEMA,
     CRDS_CONFIG_SCHEMA,
@@ -13,7 +14,6 @@ from wfi_reference_pipeline.utilities.schemas import (
     QC_CONFIG_SCHEMA,
 )
 
-CONFIG_RESOURCE = "wfi_reference_pipeline.config" # The importlib.resources package resource for the config directory set in pyproject.toml
 
 def _validate_rtb_db_installed():
     """
@@ -87,7 +87,7 @@ def _get_config(config_filename):
 
     filename = os.fspath(config_filename)
     config_filename_path = Path(filename).expanduser()
-    env_config_dir = os.environ.get("ROMAN_WFI_RFP_CONFIG_DIR")
+    env_config_dir = os.environ.get(CONFIG_ENV_VAR)
 
     if config_filename_path.is_absolute() or os.path.dirname(filename) or isinstance(config_filename, os.PathLike):
         config_file_location = config_filename_path
