@@ -1,4 +1,3 @@
-CONFIG_PATH = "src/wfi_reference_pipeline/config/" # TODO - get rid of this
 CONFIG_RESOURCE = "wfi_reference_pipeline.config" # The importlib.resources package resource for the config directory set in pyproject.toml
 CONFIG_ENV_VAR = "ROMAN_WFI_RFP_CONFIG_DIR"
 
