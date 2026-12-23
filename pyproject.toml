@@ -55,7 +55,7 @@ content-type = "text/markdown"
 "Source Code" = "https://grit.stsci.edu/roman/wfi_reference_pipeline"
 
 [project.scripts]
-roman_wfi_rp_init = "wfi_reference_pipeline.cli:main"
+roman-wfi-rp-init = "wfi_reference_pipeline.cli:main"
 
 [build-system]
 requires = [
