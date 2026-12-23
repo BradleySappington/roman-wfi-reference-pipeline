@@ -13,7 +13,7 @@ from wfi_reference_pipeline.config.config_access import (
 )
 from wfi_reference_pipeline.constants import CONFIG_ENV_VAR
 
-CONFIG_DIR = Path(__file__).resolve().parents[1] #TODO use CONFIG_RESOURCE
+CONFIG_DIR = Path(__file__).resolve().parents[1]
 
 
 def test_bad_filename_fail_with_file_not_found_error():
